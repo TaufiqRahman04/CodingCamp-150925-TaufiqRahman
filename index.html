@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo List</title>
+
+    <!-- CSS External -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header>
+        <h1 class="text-3xl font-bold p-2">Todos List</h1>
+    </header>
+
+    <!-- Main Section -->
+    <main>
+        <div class="container w-[900px] p-2">
+        <form class="flex gap-3 mt-6 w-full">
+            <input type="text" id="todoInput" placeholder="Add your new todo..." class="border border-black-300 rounded p-2 basis-[70%]" maxlength="96">
+            <input type="date" id="todoDate" class="border border-black-300 rounded p-2 basis-[10%]">
+            <button type="button" onclick="addTodo()" class="bg-blue-500 text-white rounded p-2 basis-[10%]">+</button>
+        </form>
+        
+        <section class="mt-6">
+        <div class="flex justify-between items-center">
+
+            <!-- Dropdown Filter -->
+            <select id="filterTodo" class="border border-black-300 rounded p-2">
+                <option value="filter" selected disabled hidden>Filter</option>
+                <option value="all">All</option>
+                <option value="Pending⌛">Pending</option>
+                <option value="Completed☑️">Completed</option>
+            </select>
+
+
+            <!-- Delete All -->
+            <button id="deleteAllBtn" onclick="deleteAllTodo()" class="bg-red-500 text-white rounded p-3">Delete All</button>
+
+        </section>
+        <section class="mt-6">
+            <header>
+                <h2 class="text-2xl font-bold">Your Todos: </h2>
+            </header>
+
+            <!-- Table -->
+            <table class="table-auto table-fixed w-full mt-4 border-collapse border-none">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="border-none p-2 w-[50%]">Task</th>
+                        <th class="border-none p-2 w-[15%]">Due Date</th>
+                        <th class="border-none p-2 w-[15%]">Status</th>
+                        <th class="border-none p-2 w-[25%] text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="todoList">
+                    <tr>
+                        <td colspan="4" class="text-center p-4">No tasks available, you can chill...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            
+            </ul>
+        </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p class="p-2"> Made with 🖤 by Taufiq </p>
+    </footer>
+
+    <!-- JS External -->
+    <script defer src="js/script.js"></script>
+</body>
+
+</html>
